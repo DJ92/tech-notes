@@ -2,7 +2,7 @@
 
 > "The best systems are boring."
 
-Welcome to my personal knowledge base. This site documents **production-grade patterns**, **trade-offs**, and **system designs** for building scalable software and AI systems.
+Welcome to my personal knowledge base. This site documents **production patterns**, **trade-offs**, and **system designs** for building scalable software and AI systems.
 
 The goal is to move beyond surface-level tutorials and codify the "Context-as-Code" required to steer autonomous agents.
 
@@ -34,8 +34,8 @@ Productionalizing ML models is harder than training them.
 
 Tools and patterns for efficiency.
 
-- **[Cloud Cheatsheet](notes/cloud-cheatsheet.md)**: CLI references for AWS/GCP/Azure.
-- **[Zsh Setup](notes/zsh-setup.md)**: A blazingly fast terminal environment (Powerlevel10k, SDKMAN).
+- **[Cloud Cheatsheet](notes/cloud-cheatsheet.md)**: Equivalent AWS, GCP, and Azure services for ML systems.
+- **[Zsh Setup](notes/zsh-setup.md)**: A terminal setup (Powerlevel10k, SDKMAN).
 
 ---
 

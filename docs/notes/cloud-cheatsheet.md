@@ -1,5 +1,5 @@
 # Cloud Service Cheatsheet  
-### GCP vs AWS vs Azure (Interview & System Design Oriented)
+### GCP vs AWS vs Azure for ML Systems
 
 This cheatsheet maps core cloud primitives across **GCP, AWS, and Azure**, with an emphasis on **ML systems, data platforms, and production workloads**.
 
@@ -17,7 +17,7 @@ The goal is not memorizing names, but understanding **equivalent building blocks
 | Serverless (HTTP) | Cloud Run | Lambda | Azure Functions |
 | Batch Jobs | Batch / Dataflow | Batch | Azure Batch |
 
-**Interview tip:**  
+**Tip:**  
 Serverless = fast iteration, bursty workloads  
 VMs / K8s = predictable latency, long-running services
 
@@ -78,7 +78,7 @@ VMs / K8s = predictable latency, long-running services
 | DNS | Cloud DNS | Route 53 | Azure DNS |
 | CDN | Cloud CDN | CloudFront | Azure CDN |
 
-**Interview note:**  
+**Note:**  
 Talk in terms of **L4 vs L7**, not product names.
 
 ---
@@ -97,7 +97,7 @@ Observability is a **first-class system requirement**, not an afterthought.
 
 ---
 
-## ML & MLOps Platforms (Critical for MLE Interviews)
+## ML & MLOps Platforms
 
 | Capability | GCP | AWS | Azure |
 |------|----|----|----|
@@ -109,12 +109,12 @@ Observability is a **first-class system requirement**, not an afterthought.
 | Online Serving | Vertex Endpoints | SageMaker Endpoints | Azure Online Endpoints |
 | Monitoring | Vertex Model Monitoring | SageMaker Model Monitor | Azure ML Monitoring |
 
-**Key interview insight:**  
+**Key insight:**  
 Most ML failures come from **data + serving**, not modeling.
 
 ---
 
-## How I Reason Across Clouds (Interview Framing)
+## How I Reason Across Clouds
 
 Instead of saying:
 > “I’d use BigQuery”
@@ -136,7 +136,7 @@ Say:
 - **AWS:** Broadest ecosystem, best for infra-heavy systems  
 - **Azure:** Strong enterprise integration, identity-first
 
-In interviews, emphasize **trade-offs**, not preferences.
+Compare clouds on **trade-offs**, not preferences.
 
 ---
 
@@ -150,4 +150,4 @@ If you can reason at that level, service names are just details.
 
 ---
 
-*This cheatsheet is intended for ML system design interviews and real-world architecture discussions.*
+*Use this cheatsheet as a quick reference for ML system design and architecture discussions.*

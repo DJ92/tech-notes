@@ -238,9 +238,8 @@ This enforces:
 
 ---
 
-## Interview Takeaways
+## Key Takeaways
 
-Key points to emphasize in interviews:
 - MLflow functions as a **metadata and control plane**, not a training system
 - Plugins enable enterprise governance without upstream divergence
 - Cloud Run is well-suited for stateless ML control services
