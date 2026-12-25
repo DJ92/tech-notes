@@ -137,16 +137,11 @@ Respond ONLY with valid JSON:
 
 ### Correlation with Human Judgment
 
-From my experiments on TruthfulQA (n=200):
+Agreement varies by judge model, task, and criterion, so measure it on your own data before relying on judge scores. [Zheng et al. (2023)](https://arxiv.org/abs/2306.05685) report that GPT-4 agreed with human preferences more than 80% of the time on their chat benchmarks, similar to the agreement between humans.
 
-| Judge Model | Correlation (ρ) | Cost/eval |
-|-------------|-----------------|-----------|
-| GPT-4 | 0.79 | $0.003 |
-| Claude Opus | 0.82 | $0.004 |
-| Claude Sonnet | 0.76 | $0.001 |
-| GPT-3.5 | 0.61 | $0.0002 |
-
-**Finding**: Sonnet offers best cost-quality tradeoff for most cases.
+1. Have people score a representative sample.
+2. Score the same sample with the judge.
+3. Compute rank correlation for each criterion, and review the largest disagreements.
 
 ### Judge Consistency
 
