@@ -137,7 +137,7 @@ Respond ONLY with valid JSON:
 
 ### Correlation with Human Judgment
 
-Agreement varies by judge model, task, and criterion, so measure it on your own data before relying on judge scores. [Zheng et al. (2023)](https://arxiv.org/abs/2306.05685) report that GPT-4 agreed with human preferences more than 80% of the time on their chat benchmarks, similar to the agreement between humans.
+Agreement varies by judge model, task, and criterion, so measure it on your own data before relying on judge scores. [Zheng et al. (2023)](https://arxiv.org/abs/2306.05685) found that GPT-4 agreed with human experts on 85% of MT-bench votes, compared with 81% agreement between humans. Both figures exclude ties. Agreement was closer to 70% when the two models being compared were similar in quality, which is often the case that matters most.
 
 1. Have people score a representative sample.
 2. Score the same sample with the judge.
@@ -196,7 +196,9 @@ batch_prompt = f"""Evaluate these 5 responses in one JSON array:
 Respond: [{{"id": 1, "score": X, "reasoning": "..."}}, ...]"""
 ```
 
-**Savings**: ~40% compared to individual calls (due to fixed prompt overhead)
+**Savings**: Batching sends the fixed instructions once instead of once per item. With `F` instruction tokens, `V` tokens per item, and `n` items, input falls from `n × (F + V)` to `F + n × V`. For example, if the instructions are as long as each item, a batch of 5 uses 40% fewer input tokens. Output tokens don't shrink.
+
+**Risk**: Items in one prompt can influence each other's scores. Compare batched and individual scores on a sample first.
 
 ### 3. Cheaper Models for Simpler Tasks
 

@@ -9,7 +9,7 @@ Modern LLMs have billions of parameters. Full fine-tuning is expensive. This pos
 **Full Fine-Tuning** (naive approach):
 ```python
 # Update ALL 7 billion parameters
-model = GPT2LMHeadModel.from_pretrained("gpt2")  # 7B params
+model = AutoModelForCausalLM.from_pretrained("meta-llama/Llama-2-7b-hf")
 model.train()
 optimizer = Adam(model.parameters(), lr=1e-5)
 
@@ -51,14 +51,14 @@ W_new = W_0 + ΔW
       ≈ W_0 + BA
 
 where:
-- B: (d × r)  "down-projection"
-- A: (r × k)  "up-projection"
+- A: (r × k)  "down-projection"
+- B: (d × r)  "up-projection"
 - r << min(d, k)  (typically r = 4-64)
 ```
 
 **Parameters reduced**: `d×k → r×(d+k)`
 
-Example for GPT-2:
+Example for one 768 × 768 weight matrix:
 - Original: 768 × 768 = 589,824 params
 - LoRA (r=8): 8 × (768+768) = 12,288 params
 - **Reduction**: 98% fewer parameters!
@@ -109,34 +109,35 @@ model.transformer.h[i].attn.v_proj = LoRALinear(v_proj)
 
 **Option 2: All attention** (Q, K, V, O)
 ```python
-# More parameters, better quality
+# More parameters, more capacity
 for proj in ['q_proj', 'k_proj', 'v_proj', 'o_proj']:
     model.transformer.h[i].attn[proj] = LoRALinear(...)
 ```
 
 **Option 3: Attention + FFN** (full coverage)
 ```python
-# Maximum quality, most parameters
+# Most parameters, most capacity
 # Apply to all linear layers in transformer
 ```
 
-**Trade-off**: More LoRA layers = better quality but more params.
+**Trade-off**: Adapting more layers adds capacity and parameters. Whether quality improves depends on the task, so compare on your own evaluation set.
 
 ### Hyperparameter: Rank (r)
 
+Percentages are for a 7B LLaMA-style model with LoRA on Q and V only.
+
 **Low rank** (r=1-4):
-- ✅ Minimal parameters (~0.01% of model)
+- ✅ Minimal parameters (~0.03% of the model at r=4)
 - ❌ May underfit, limited expressiveness
 
 **Medium rank** (r=8-16):
-- ✅ Sweet spot for most tasks
-- ✅ ~0.1% of model parameters
-- ✅ Good quality/efficiency trade-off
+- ✅ Common starting point
+- ✅ ~0.06% of the model at r=8, ~0.12% at r=16
 
 **High rank** (r=32-64):
-- ✅ Maximum quality
-- ❌ More parameters (~1% of model)
-- ❌ Diminishing returns
+- ✅ More capacity for harder tasks
+- ❌ More parameters (~0.5% of the model at r=64)
+- ❌ Diminishing returns on some tasks
 
 **Rule of thumb**: Start with r=8, increase if quality lacking.
 
@@ -210,7 +211,7 @@ def merge_lora_weights(model):
 ```python
 def quantize_to_int8(tensor):
     """
-    Map FP32 values to INT8 [-128, 127]
+    Map FP32 values to unsigned 8-bit integers [0, 255]
 
     Q = round(x / scale) + zero_point
     x ≈ (Q - zero_point) * scale
@@ -233,7 +234,7 @@ def dequantize(quantized, scale, zero_point):
 
 **Memory savings**: 4× reduction (4 bytes → 1 byte)
 
-**Quality impact**: Minimal for well-trained models (~1% degradation)
+**Quality impact**: Depends on the method. [LLM.int8()](https://arxiv.org/abs/2208.07339) reports no performance degradation up to 175B parameters, but it runs outlier features in 16-bit. The paper found that earlier 8-bit methods, without that step, lose quality from about 6.7B parameters. The simple version above has no outlier handling.
 
 ### 4-bit Quantization
 
@@ -241,16 +242,16 @@ def dequantize(quantized, scale, zero_point):
 ```python
 def quantize_to_int4(tensor):
     """
-    Map FP32 to INT4 [-8, 7]
+    Map FP32 values to unsigned 4-bit integers [0, 15]
 
     Memory: 8× reduction!
     """
     x_min, x_max = tensor.min(), tensor.max()
-    scale = (x_max - x_min) / 15  # 4-bit range: [-8, 7]
+    scale = (x_max - x_min) / 15  # 16 levels
     zero_point = round(-x_min / scale)
 
     quantized = torch.round(tensor / scale + zero_point)
-    quantized = torch.clamp(quantized, -8, 7)
+    quantized = torch.clamp(quantized, 0, 15).to(torch.uint8)
 
     # Pack two 4-bit values into one byte
     # (Advanced: requires bit packing)
@@ -259,7 +260,7 @@ def quantize_to_int4(tensor):
 
 **Memory savings**: 8× reduction!
 
-**Quality impact**: ~2-5% degradation (acceptable for many tasks)
+**Quality impact**: Usually larger than at 8-bit, and it depends on the data type and block size. [Dettmers and Zettlemoyer (2022)](https://arxiv.org/abs/2212.09720) found 4-bit almost universally optimal for zero-shot accuracy at a fixed total number of model bits. That means a larger 4-bit model usually beats a smaller 8-bit one of the same size in memory, not that 4-bit is lossless.
 
 ### Quantized Linear Layer
 
@@ -318,23 +319,28 @@ trainer.train()
 **Memory savings**:
 - 70B model in FP32: ~280 GB
 - 70B model in 4-bit: ~35 GB
-- LoRA adapters (r=16): ~100 MB
-- **Total**: ~35 GB (fits on A100!)
+- LoRA adapters (r=16, Q and V): ~65 MB in FP16
+- **Total**: ~35 GB for weights. Activations, gradients, and optimizer state for the adapters come on top.
 
-**Result**: Fine-tune 70B models on single GPU! 🚀
+**Result**: 70B-class models become trainable on one large GPU. The [QLoRA paper](https://arxiv.org/abs/2305.14314) fine-tunes a 65B model on a single 48 GB GPU.
 
 ---
 
 ## LoRA vs Full Fine-Tuning
 
-| Aspect | Full Fine-Tuning | LoRA (r=8) |
+| Aspect | Full Fine-Tuning | LoRA (r=8, Q and V) |
 |--------|------------------|------------|
-| **Trainable Params** | 100% | ~0.1% |
-| **Memory (7B)** | ~112 GB | ~20 GB |
-| **Training Speed** | Baseline | 1.5-2× faster |
-| **Quality** | Highest | 95-99% of full |
-| **Storage** | Full checkpoint | Tiny adapter |
-| **Inference** | Standard | Merged = same |
+| **Trainable params (7B)** | 100% | ~0.06% |
+| **Memory before activations (7B)** | ~112 GB in FP32 with Adam | ~14 GB for frozen FP16 weights, plus small adapter state |
+| **Storage per task** | Full checkpoint | Adapter only |
+| **Inference** | Standard | Same once merged |
+
+**Speed**: The [LoRA paper](https://arxiv.org/abs/2106.09685) measured 43.1 tokens/s per GPU with LoRA and 32.5 with full fine-tuning on GPT-3 175B.
+
+**Quality**: The evidence is mixed, so test on your task.
+
+- The LoRA paper reports results on par with or better than full fine-tuning on RoBERTa, DeBERTa, GPT-2, and GPT-3.
+- [Biderman et al. (2024)](https://arxiv.org/abs/2405.09673) found that standard low-rank LoRA substantially underperforms full fine-tuning on programming and math, but forgets less of what the base model could do.
 
 ---
 
@@ -342,24 +348,24 @@ trainer.train()
 
 ### Use Full Fine-Tuning if:
 - You have abundant compute (multiple A100s)
-- You need absolute best quality
-- You're making major domain shifts (e.g., medical LLM)
+- LoRA falls short on your evaluation set
+- You're making major domain shifts, such as continued pre-training on code or math
 
 ### Use LoRA if:
 - Limited GPU memory (consumer GPUs)
 - Need to train multiple adapters (multi-task)
-- Want fast iteration (2× faster)
-- Quality difference is acceptable (~2-5%)
+- Want cheaper, faster iteration
+- You need to preserve the base model's other abilities
 
 ### Use Quantization if:
 - Inference memory is constrained
 - You need to serve multiple models
-- 1-5% quality loss is acceptable
+- Quality holds up on your evaluation set at the lower precision
 
 ### Use QLoRA if:
 - You want to fine-tune huge models (70B+)
 - You have limited hardware (single GPU)
-- You're okay with ~5-10% quality loss
+- You can check quality against a 16-bit baseline. The QLoRA paper reports matching 16-bit fine-tuning, using NF4 and adapters on every layer.
 
 ---
 
@@ -390,8 +396,8 @@ def serve_request(prompt, task):
 
 **Benefits**:
 - One model in VRAM
-- Swap adapters in milliseconds
-- Serve 100s of specialized models!
+- Switching tasks means loading an adapter, not a full model
+- Many specialized variants can share one base model
 
 ---
 
@@ -412,7 +418,7 @@ target_modules = ["q_proj", "k_proj", "v_proj", "o_proj"]
 ```
 r=4  → Too low? Try r=8
 r=8  → Still lacking? Try r=16
-r=16 → Sweet spot for most tasks
+r=16 → Still lacking? Try more target layers, then a higher rank
 ```
 
 **3. Use α ≈ 2×r**:
@@ -460,7 +466,7 @@ def count_parameters(model):
 
 # Example output:
 # Total params: 6,738,415,616
-# Trainable: 8,388,608 (0.12%)  ← LoRA magic!
+# Trainable: 8,388,608 (0.12%)  ← r=16 on Q and V
 ```
 
 ### Memory Footprint
@@ -485,39 +491,29 @@ def get_model_size(model):
 
 ## Production Considerations
 
-### Training Cost Reduction
+### Training Cost
 
-**Full fine-tuning** (7B model):
-- 4× A100 GPUs
-- 2-3 days
-- Cost: ~$1,000
-
-**LoRA** (7B model):
-- 1× A100 GPU
-- 1 day
-- Cost: ~$100
-
-**Savings**: 10× cheaper!
+LoRA lowers cost mainly by cutting memory, which means fewer or smaller GPUs. For GPT-3 175B, the LoRA paper reports training memory falling from 1.2 TB to 350 GB. Actual cost depends on the model, data size, and hardware, so estimate it from a short trial run.
 
 ### Deployment
 
-**Multi-tenant serving**:
+**Multi-tenant serving** (7B model, r=8 on Q and V):
 - Base model: 14 GB (FP16)
-- LoRA adapter: 10 MB
-- **100 adapters**: 15 GB total (vs 1.4 TB for 100 full models!)
+- LoRA adapter: ~10 MB
+- **100 adapters**: ~15 GB total, compared with 1.4 TB for 100 full models
 
 ---
 
 ## Key Takeaways
 
-1. **LoRA**: Low-rank weight updates, 0.1% trainable params, 95%+ quality
+1. **LoRA**: Low-rank weight updates with about 0.1% of parameters or less. Quality against full fine-tuning depends on the task.
 2. **Rank (r)**: Start with 8, increase to 16 if needed
 3. **Alpha**: Use α ≈ 2×r for balanced updates
 4. **Quantization**: 8-bit (4× compression), 4-bit (8× compression)
 5. **QLoRA**: Combine quantization + LoRA for extreme efficiency
 6. **Weight merging**: Zero inference overhead after merging
 7. **Multi-LoRA**: Serve 100s of models with one base
-8. **Cost savings**: 10× cheaper training, 100× cheaper serving
+8. **Cost**: Less training memory, and many adapters can share one base model
 
 ---
 
@@ -526,6 +522,8 @@ def get_model_size(model):
 - [LoRA: Low-Rank Adaptation of Large Language Models](https://arxiv.org/abs/2106.09685)
 - [QLoRA: Efficient Finetuning of Quantized LLMs](https://arxiv.org/abs/2305.14314)
 - [LLM.int8(): 8-bit Matrix Multiplication for Transformers](https://arxiv.org/abs/2208.07339)
+- [The case for 4-bit precision: k-bit Inference Scaling Laws](https://arxiv.org/abs/2212.09720)
+- [LoRA Learns Less and Forgets Less](https://arxiv.org/abs/2405.09673)
 - [PEFT Library (Hugging Face)](https://github.com/huggingface/peft)
 - [GitHub: Parameter-Efficient Fine-Tuning Implementation](https://github.com/DJ92/ai-research-portfolio/tree/main/12-parameter-efficient-tuning)
 

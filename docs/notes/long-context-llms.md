@@ -169,7 +169,9 @@ def long_context_query(query, full_document):
 
 **Research finding**: LLMs struggle with information in the middle of long contexts.
 
-[Liu et al. (2023)](https://arxiv.org/abs/2307.03172) found a U-shaped pattern: models did best when the relevant information was at the start or end of the context, and worse when it was in the middle. The size of the effect depends on the model and task, so test the model you plan to use.
+[Liu et al. (2023)](https://arxiv.org/abs/2307.03172) found a U-shaped pattern in multi-document question answering: models did best when the relevant document was at the start or end of the context, and worse when it was in the middle. GPT-3.5-Turbo's accuracy could drop by more than 20%, and in the worst case it did worse than with no documents at all.
+
+The effect depends on the model and task. On a simpler key-value lookup, Claude 1.3 was nearly perfect at every length tested. These are 2023 models, so test the one you plan to use.
 
 ### How to Test It
 
