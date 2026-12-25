@@ -40,4 +40,4 @@ Tools and patterns for efficiency.
 ---
 
 ### [About Me](about.md)
-Maintained by **Dheeraj Joshi**, a Staff Systems & Machine Learning Engineer focused on large-scale personalization and agentic AI systems.
+Maintained by **Dheeraj Joshi**, a staff machine learning engineer focused on large-scale personalization and agentic AI systems.

@@ -1,4 +1,4 @@
-I am a Staff Systems & Machine Learning Engineer in digital advertising, specializing in **large-scale personalization, ranking, and ML platforms**. I also work on agentic AI systems and open-source LLMs.
+I am a staff machine learning engineer in digital advertising, specializing in **large-scale personalization, ranking, and low-latency serving**. I also work on agentic AI systems and open-source LLMs.
 
 I have designed and built systems that serve millions of users, focusing on the intersection of theoretical modeling and practical engineering constraints.
 
