@@ -2,7 +2,7 @@
 
 This repository contains the knowledge, designs & source code for my personal knowledge base and engineering notebook.
 
-**Live Site:** [https://dj92.github.io/interview-notes](https://dj92.github.io/interview-notes)
+**Live Site:** [https://dj92.github.io/tech-notes](https://dj92.github.io/tech-notes)
 
 ## About
 This project is built with [MkDocs](https://www.mkdocs.org/) and [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/). It serves as a public repository of my thoughts on:
@@ -15,8 +15,8 @@ This project is built with [MkDocs](https://www.mkdocs.org/) and [Material for M
 
 1.  **Clone the repo**
     ```bash
-    git clone https://github.com/DJ92/interview-notes.git
-    cd interview-notes
+    git clone https://github.com/DJ92/tech-notes.git
+    cd tech-notes
     ```
 
 2.  **Install dependencies**

@@ -570,4 +570,4 @@ def process_with_memory(large_doc, chunk_size=50000):
 
 ---
 
-*Part of my [technical blog](https://dj92.github.io/interview-notes) exploring practical AI engineering. See my [AI Research Portfolio](https://github.com/DJ92/ai-research-portfolio) for implementations.*
+*Part of my [technical blog](https://dj92.github.io/tech-notes) exploring practical AI engineering. See my [AI Research Portfolio](https://github.com/DJ92/ai-research-portfolio) for implementations.*
