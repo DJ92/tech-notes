@@ -1,6 +1,6 @@
-I am a Staff Systems & Machine Learning Engineer specializing in **large-scale personalization, ranking, and ML platforms**. Also, working on agentic AI systems and research on open source LLMs.
+I am a Staff Systems & Machine Learning Engineer in digital advertising, specializing in **large-scale personalization, ranking, and ML platforms**. I also work on agentic AI systems and open-source LLMs.
 
-Currently, I design and build systems that serve millions of users, focusing on the intersection of theoretical modeling and practical engineering constraints.
+I have designed and built systems that serve millions of users, focusing on the intersection of theoretical modeling and practical engineering constraints.
 
 ## Technical Focus
 
