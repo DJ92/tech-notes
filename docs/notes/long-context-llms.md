@@ -62,12 +62,11 @@ def rag_query(query, document_chunks, top_k=5):
 
 ✅ **Cost-effective**: Only process small context
 - 5k tokens vs 500k tokens (100× cheaper)
-- Example: $0.01 vs $1.00 per query
+- Example: $0.01 vs $1.00 per query at an assumed $0.002 per 1k input tokens
 
 ✅ **Fast**: Minimal latency
-- Retrieval: ~50ms (FAISS/Chroma)
-- Generation: ~1s (5k context)
-- Total: ~1.05s
+- Retrieval adds a small step before generation
+- The model reads a few thousand tokens instead of the whole document
 
 ✅ **Scalable**: Works for unlimited document sizes
 - 1GB PDF? Same cost as 1MB PDF
@@ -149,11 +148,11 @@ def long_context_query(query, full_document):
 ### Disadvantages
 
 ❌ **Expensive**: Linear cost with document size
-- 500k tokens @ $0.002/1k = $1.00 per query
-- 100× more expensive than RAG
+- 500k tokens at an assumed $0.002/1k = $1.00 per query
+- 100× the input tokens of the 5k-token RAG example
 
 ❌ **Slow**: Processing time scales with length
-- 500k tokens ≈ 30-60s latency
+- The model must process the full prompt before the first output token
 - User experience suffers
 
 ❌ **Attention dilution**: "Lost in the middle" problem
@@ -170,7 +169,9 @@ def long_context_query(query, full_document):
 
 **Research finding**: LLMs struggle with information in the middle of long contexts.
 
-### Experiment
+[Liu et al. (2023)](https://arxiv.org/abs/2307.03172) found a U-shaped pattern: models did best when the relevant information was at the start or end of the context, and worse when it was in the middle. The size of the effect depends on the model and task, so test the model you plan to use.
+
+### How to Test It
 
 ```python
 def test_retrieval_position(model, context_length):
@@ -192,16 +193,9 @@ def test_retrieval_position(model, context_length):
         results[position] = check_accuracy(response)
 
     return results
-
-# Typical results (GPT-4 Turbo, 100k context):
-# Position 0.0 (start):  95% accuracy
-# Position 0.25:         85% accuracy
-# Position 0.5 (middle): 60% accuracy  ← Lost in the middle!
-# Position 0.75:         85% accuracy
-# Position 1.0 (end):    95% accuracy
 ```
 
-**Implication**: Even with long context, middle information gets "lost".
+**Implication**: Fitting a document into the context window does not guarantee the model will use all of it.
 
 **Mitigation**:
 - Put important info at start or end of prompt
@@ -331,8 +325,8 @@ def hybrid_query(query, document_chunks, context_budget=100000):
 - Sweet spot for hybrid
 
 ✅ **Quality > cost (but cost matters)**
-- Willing to pay 10× more than RAG
-- But not 100× more for full long context
+- Willing to pay more than plain RAG
+- But not the cost of full long context on every query
 
 ---
 
@@ -425,19 +419,21 @@ def summarization_pyramid(large_document, max_context=100000):
 
 ### Scenario: 500k token document, 10k queries/day
 
-| Approach | Cost/Query | Total/Day | Latency | Accuracy |
-|----------|-----------|-----------|---------|----------|
-| **RAG (top-5)** | $0.01 | $100 | 1.0s | 75% |
-| **RAG (top-20)** | $0.04 | $400 | 1.2s | 85% |
-| **Hybrid** | $0.20 | $2,000 | 3.0s | 92% |
-| **Full Long Context** | $1.00 | $10,000 | 30s | 95% |
+Input cost only, at an assumed $0.002 per 1k tokens. Replace the price and token counts with your own.
+
+| Approach | Input tokens | Cost/Query | Total/Day | Relative latency |
+|----------|--------------|-----------|-----------|------------------|
+| **RAG (top-5)** | 5k | $0.01 | $100 | Lowest |
+| **RAG (top-20)** | 20k | $0.04 | $400 | Low |
+| **Hybrid** | 100k | $0.20 | $2,000 | Medium |
+| **Full Long Context** | 500k | $1.00 | $10,000 | Highest |
 
 **Observations**:
-- RAG: 100× cheaper than long context, but 20% accuracy loss
-- Hybrid: 5× cheaper than long context, only 3% accuracy loss
-- Long context: Highest accuracy, but extreme cost + latency
+- Input cost scales with tokens: here, full long context costs 100× as much as top-5 RAG and 5× as much as hybrid
+- Prompt caching can change this comparison when many queries reuse the same document
+- Accuracy depends on the model, corpus, and question type, so compare the approaches on your own evaluation set
 
-**Recommendation**: Hybrid for most production use cases.
+**Recommendation**: Hybrid is a reasonable starting point when questions span several sections. Use plain RAG for simple lookups.
 
 ---
 
@@ -531,9 +527,9 @@ def process_with_memory(large_doc, chunk_size=50000):
 
 ## Key Takeaways
 
-1. **RAG wins on cost/latency**: 100× cheaper, 10× faster
-2. **Long context wins on accuracy**: No information loss, multi-hop reasoning
-3. **Hybrid is the sweet spot**: 5× cheaper than long context, 95% of the accuracy
+1. **RAG wins on cost/latency**: The model reads far fewer tokens per query
+2. **Long context avoids retrieval misses**: The whole document is available for multi-hop reasoning
+3. **Hybrid is a middle ground**: More context than RAG at a fraction of the full-document cost
 4. **"Lost in the middle" is real**: Position matters in long contexts
 5. **Use case determines approach**: Simple lookup → RAG, complex reasoning → long context
 6. **Optimize retrieval first**: Query expansion, reranking, contextual embeddings
@@ -543,7 +539,7 @@ def process_with_memory(large_doc, chunk_size=50000):
 
 ## Production Recommendations
 
-**Start with**: Hybrid approach (retrieval + moderate long context)
+**Start with**: Hybrid approach (retrieval + moderate long context), then check it against plain RAG on your own evaluation set
 
 **Optimize for**:
 - Cost: Aggressive retrieval filtering, smaller top-k
@@ -568,7 +564,7 @@ def process_with_memory(large_doc, chunk_size=50000):
 - [Lost in the Middle: How Language Models Use Long Contexts](https://arxiv.org/abs/2307.03172)
 - [Retrieval-Augmented Generation for Large Language Models: A Survey](https://arxiv.org/abs/2312.10997)
 - [Long-Context LLMs: A Survey](https://arxiv.org/abs/2402.02244)
-- [GitHub: Production RAG Implementation](https://github.com/DJ92/ai-research-portfolio/tree/main/03-rag-system)
+- [GitHub: RAG chunking and embedding components](https://github.com/DJ92/ai-research-portfolio/tree/main/03-rag-system)
 
 ---
 
