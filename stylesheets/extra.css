@@ -1,0 +1,30 @@
+/* Colors shared with dj92.github.io. The theme sets its own link color for a black
+   header, so these selectors name the header color too. */
+[data-md-color-scheme="default"][data-md-color-primary="black"] {
+  --md-typeset-a-color: #0a5a66;
+  --md-accent-fg-color: #0a5a66;
+}
+[data-md-color-scheme="slate"][data-md-color-primary="black"] {
+  --md-default-bg-color: #10191c;
+  --md-code-bg-color: #1a272b;
+  --md-typeset-a-color: #7fd0dc;
+  --md-accent-fg-color: #7fd0dc;
+}
+
+/* Bar charts in notes. Each is a list, so it reads in order without the bars. */
+:root { --bar: #0a7384; --bar-context: #789ba3; }
+[data-md-color-scheme="slate"] { --bar: #3fa9b8; --bar-context: #4d6b73; }
+.md-typeset .bars { width: 100%; margin: 1.5em 0; text-align: left; }
+.md-typeset .bars figcaption { max-width: none; margin: 0 0 0.75em; font-style: normal; font-weight: 700; text-align: left; }
+.md-typeset .bars ul { margin: 0 !important; padding: 0; list-style: none; }
+.md-typeset .bars li { display: grid; grid-template-columns: 13rem 1fr; align-items: center; gap: 0 0.75rem; margin: 0 0 0.4rem !important; font-size: 0.7rem; }
+.md-typeset .bars li > div { display: flex; align-items: center; gap: 2px; }
+.md-typeset .bars i { flex: none; width: calc(var(--v) * (100% - 3.5rem)); height: 0.9rem; background: var(--bar-context); }
+.md-typeset .bars i:last-of-type { border-radius: 0 4px 4px 0; }
+.md-typeset .bars i.main { background: var(--bar); }
+.md-typeset .bars b { margin-left: 0.4rem; font-weight: 400; }
+.md-typeset .bars .key { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin: 0 0 0.75em; font-size: 0.7rem; }
+.md-typeset .bars .key i { display: inline-block; width: 0.7rem; height: 0.7rem; margin-right: 0.35rem; border-radius: 2px; }
+.md-typeset .diagram { width: 100%; max-width: 26rem; margin: 1.5em auto; }
+.md-typeset .diagram svg { display: block; width: 100%; height: auto; }
+@media (max-width: 44rem) { .md-typeset .bars li { grid-template-columns: 1fr; margin-bottom: 0.7rem !important; } }
