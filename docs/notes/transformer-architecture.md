@@ -1,3 +1,7 @@
+---
+description: "How transformers work: self-attention, positional encodings, and modern variants such as RoPE."
+---
+
 # Transformer Architecture: From Attention to GPT
 
 > "Attention is all you need" - but understanding *why* requires going deeper.
@@ -295,8 +299,7 @@ def generate(self, input_ids, max_new_tokens=100, temperature=1.0, top_k=50):
 - [Attention Is All You Need](https://arxiv.org/abs/1706.03762) - Original transformer paper
 - [RoFormer: Enhanced Transformer with Rotary Position Embedding](https://arxiv.org/abs/2104.09864)
 - [FlashAttention: Fast and Memory-Efficient Exact Attention](https://arxiv.org/abs/2205.14135)
-- [GitHub: Transformer Architecture Implementation](https://github.com/DJ92/ai-research-portfolio/tree/main/09-transformer-architecture)
 
----
+## Code for this note
 
-*Part of my [AI Research Portfolio](https://github.com/DJ92/ai-research-portfolio) - building transformers from scratch to understand LLM internals.*
+- [Transformer architecture](https://github.com/DJ92/ai-research-portfolio/tree/main/09-transformer-architecture)

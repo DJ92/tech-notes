@@ -1,3 +1,7 @@
+---
+description: "How to evaluate LLM outputs with automated metrics and LLM judges, and how to validate a judge."
+---
+
 # Evaluating LLM Outputs: Beyond BLEU Scores
 
 A practical guide to evaluating Large Language Model outputs using automated metrics, LLM-as-judge, and hybrid approaches.
@@ -297,7 +301,6 @@ def compare_models(model_a_outputs, model_b_outputs, n_judge=100):
 
 - [Judging LLM-as-a-Judge (Zheng et al., 2023)](https://arxiv.org/abs/2306.05685)
 - [G-Eval: NLG Evaluation using GPT-4](https://arxiv.org/abs/2303.16634)
-- [My evaluation framework implementation](https://github.com/DJ92/ai-research-portfolio/tree/main/01-llm-evaluation)
 
 ## Key Takeaways
 
@@ -307,6 +310,6 @@ def compare_models(model_a_outputs, model_b_outputs, n_judge=100):
 4. **Optimize for cost** with stratified sampling and model selection
 5. **Separate evaluation criteria** - correctness, completeness, coherence, etc.
 
----
+## Code for this note
 
-*This is part of my [AI research portfolio](https://github.com/DJ92/ai-research-portfolio) exploring practical approaches to production LLM systems.*
+- [LLM evaluation](https://github.com/DJ92/ai-research-portfolio/tree/main/01-llm-evaluation)

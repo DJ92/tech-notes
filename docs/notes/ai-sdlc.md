@@ -1,3 +1,7 @@
+---
+description: "Rules, skills, product documents, and MCP as versioned context for coding agents."
+---
+
 # AI SDLC: Context-as-Code
 
 A framework for steering AI agents (Cursor, Claude, Antigravity) to produce consistent, high-quality code by treating **context as code**.

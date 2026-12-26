@@ -1,3 +1,7 @@
+---
+description: "Converting models to ONNX and serving them from Java on CPU and GPU."
+---
+
 # ONNX Conversion & Java Serving (CPU & GPU)
 
 High-performance inference on CPU and GPU using **ONNX Runtime (ORT)** in a **Java** environment.
@@ -200,3 +204,7 @@ graph TD
     
     style OrtRuntime fill:#f9f,stroke:#333
 ```
+
+## Code for this note
+
+- [ONNX latency lab](https://github.com/DJ92/applied-ml/tree/main/serving-systems/01-onnx-latency-lab): a Python benchmark of ONNX Runtime and PyTorch on CPU
