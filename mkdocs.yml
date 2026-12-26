@@ -48,6 +48,7 @@ nav:
     - Long-Context LLMs: notes/long-context-llms.md
     - LLM Evaluation: notes/llm-evaluation.md
   - Agents:
+    - Agent Sandbox: notes/agent-sandbox.md
     - AI SDLC: notes/ai-sdlc.md
   - ML Systems:
     - Two-Tower Retrieval: notes/two-tower-retrieval.md

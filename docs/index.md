@@ -23,6 +23,7 @@ How ML and LLM systems work, with the trade-offs, examples, and code. By [Dheera
 
 ## Agents
 
+- [Agent Sandbox](notes/agent-sandbox.md): containing a coding agent that builds untrusted pull requests, and five attacks the tests missed.
 - [AI SDLC](notes/ai-sdlc.md): rules, skills, product documents, and MCP as context for coding agents.
 
 ## ML Systems
