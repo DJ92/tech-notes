@@ -566,8 +566,7 @@ def process_with_memory(large_doc, chunk_size=50000):
 - [Lost in the Middle: How Language Models Use Long Contexts](https://arxiv.org/abs/2307.03172)
 - [Retrieval-Augmented Generation for Large Language Models: A Survey](https://arxiv.org/abs/2312.10997)
 - [Long-Context LLMs: A Survey](https://arxiv.org/abs/2402.02244)
-- [GitHub: RAG chunking and embedding components](https://github.com/DJ92/ai-research-portfolio/tree/main/03-rag-system)
 
----
+## Code for this note
 
-*Part of my [technical blog](https://dj92.github.io/tech-notes) exploring practical AI engineering. See my [AI Research Portfolio](https://github.com/DJ92/ai-research-portfolio) for implementations.*
+- [RAG chunking and embedding components](https://github.com/DJ92/ai-research-portfolio/tree/main/03-rag-system)

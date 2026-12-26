@@ -4,17 +4,17 @@ I have designed and built systems that serve millions of users, focusing on the 
 
 ## Technical Focus
 
-### 🏗 Systems Engineering
+### Systems Engineering
 *   **Scalable Architecture**: Designing low-latency inference systems.
 *   **Data Infrastructure**: Building robust pipelines for training and real-time serving.
 *   **MLOps**: Automating model lifecycle from research to production.
 
-### 🧠 Applied Machine Learning
+### Applied Machine Learning
 *   **Recommender Systems**: Deep learning for collaborative filtering and ranking (Two-Tower, DLRM).
 *   **Natural Language Processing**: LLM orchestration and retrieval-augmented generation (RAG).
 *   **Optimization**: Multi-objective optimization for balancing engagement and business metrics.
 
-### 🤖 Agentic AI Systems
+### Agentic AI Systems
 *   **LLM Agents**: Building autonomous agents for complex tasks.
 *   **Open Source LLMs**: Research and development of open source LLMs.
 *   **AI SDLC**: Standardizing AI Software Development Lifecycle.

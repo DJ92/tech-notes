@@ -22,6 +22,7 @@ theme:
   features:
     - navigation.tabs
     - navigation.sections
+    - navigation.footer
     - content.code.copy
     - content.tabs.link
 
@@ -37,19 +38,28 @@ markdown_extensions:
 
 nav:
   - Home: index.md
+  - LLMs:
+    - Transformer Architecture: notes/transformer-architecture.md
+    - LLM Pre-training: notes/llm-pretraining.md
+    - RLHF vs DPO: notes/alignment-rlhf-dpo.md
+    - LoRA and Quantization: notes/peft-lora-quantization.md
+    - Long-Context LLMs: notes/long-context-llms.md
+    - LLM Evaluation: notes/llm-evaluation.md
+  - Agents:
+    - AI SDLC: notes/ai-sdlc.md
+  - ML Systems:
+    - MLflow on Cloud Run: notes/mlflow-cloud-run.md
+    - ONNX Java Serving: notes/onnx-java-serving.md
+  - Engineering:
+    - Cloud Cheatsheet: notes/cloud-cheatsheet.md
+    - Zsh Setup: notes/zsh-setup.md
   - About: about.md
-  - Notes:
-    - LLMs:
-      - Transformer Architecture: notes/transformer-architecture.md
-      - LLM Pre-training: notes/llm-pretraining.md
-      - RLHF vs DPO: notes/alignment-rlhf-dpo.md
-      - LoRA and Quantization: notes/peft-lora-quantization.md
-      - Long-Context LLMs: notes/long-context-llms.md
-      - LLM Evaluation: notes/llm-evaluation.md
-    - ML Systems:
-      - MLflow: notes/mlflow-cloud-run.md
-      - ONNX Java Serving: notes/onnx-java-serving.md
-    - Engineering:
-      - AI SDLC: notes/ai-sdlc.md
-      - Cloud Cheatsheet: notes/cloud-cheatsheet.md
-      - Zsh Setup: notes/zsh-setup.md
+
+extra:
+  social:
+    - icon: material/home
+      link: https://dj92.github.io/
+      name: Homepage
+    - icon: fontawesome/brands/github
+      link: https://github.com/DJ92
+      name: GitHub

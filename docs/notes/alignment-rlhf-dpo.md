@@ -455,9 +455,8 @@ See my [Constitutional AI project](https://github.com/DJ92/ai-research-portfolio
 - [Training language models to follow instructions with human feedback (InstructGPT)](https://arxiv.org/abs/2203.02155)
 - [Direct Preference Optimization: Your Language Model is Secretly a Reward Model](https://arxiv.org/abs/2305.18290)
 - [Constitutional AI: Harmlessness from AI Feedback](https://arxiv.org/abs/2212.08073)
-- [GitHub: Post-Training Implementation](https://github.com/DJ92/ai-research-portfolio/tree/main/11-post-training-methods)
-- [GitHub: Constitutional AI Implementation](https://github.com/DJ92/ai-research-portfolio/tree/main/06-constitutional-ai)
 
----
+## Code for this note
 
-*Part of my [AI Research Portfolio](https://github.com/DJ92/ai-research-portfolio) - implementing alignment techniques from scratch to understand how LLMs become helpful assistants.*
+- [Post-training methods](https://github.com/DJ92/ai-research-portfolio/tree/main/11-post-training-methods)
+- [Constitutional AI](https://github.com/DJ92/ai-research-portfolio/tree/main/06-constitutional-ai)

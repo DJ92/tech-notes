@@ -525,8 +525,7 @@ LoRA lowers cost mainly by cutting memory, which means fewer or smaller GPUs. Fo
 - [The case for 4-bit precision: k-bit Inference Scaling Laws](https://arxiv.org/abs/2212.09720)
 - [LoRA Learns Less and Forgets Less](https://arxiv.org/abs/2405.09673)
 - [PEFT Library (Hugging Face)](https://github.com/huggingface/peft)
-- [GitHub: Parameter-Efficient Fine-Tuning Implementation](https://github.com/DJ92/ai-research-portfolio/tree/main/12-parameter-efficient-tuning)
 
----
+## Code for this note
 
-*Part of my [AI Research Portfolio](https://github.com/DJ92/ai-research-portfolio) - implementing PEFT techniques from scratch to understand efficient LLM fine-tuning.*
+- [Parameter-efficient tuning](https://github.com/DJ92/ai-research-portfolio/tree/main/12-parameter-efficient-tuning)

@@ -367,8 +367,7 @@ scaler.update()
 - [BERT: Pre-training of Deep Bidirectional Transformers](https://arxiv.org/abs/1810.04805)
 - [Language Models are Unsupervised Multitask Learners (GPT-2)](https://d4mucfpksywv.cloudfront.net/better-language-models/language_models_are_unsupervised_multitask_learners.pdf)
 - [Training Compute-Optimal Large Language Models (Chinchilla)](https://arxiv.org/abs/2203.15556)
-- [GitHub: Pre-training Implementation](https://github.com/DJ92/ai-research-portfolio/tree/main/10-llm-pre-training)
 
----
+## Code for this note
 
-*Part of my [AI Research Portfolio](https://github.com/DJ92/ai-research-portfolio) - implementing pre-training from scratch to understand LLM foundations.*
+- [LLM pre-training](https://github.com/DJ92/ai-research-portfolio/tree/main/10-llm-pre-training)
