@@ -1,3 +1,7 @@
+---
+description: "About Dheeraj Joshi, a staff machine learning engineer in digital advertising."
+---
+
 I am a staff machine learning engineer in digital advertising, specializing in **large-scale personalization, ranking, and low-latency serving**. I also work on agentic AI systems and open-source LLMs.
 
 I have designed and built systems that serve millions of users, focusing on the intersection of theoretical modeling and practical engineering constraints.
@@ -33,6 +37,7 @@ I believe in simple, predictable, and observable systems. Complexity should be i
 
 ## Connect
 
+*   [Homepage](https://dj92.github.io/)
 *   [GitHub](https://github.com/DJ92)
 *   [LinkedIn](https://www.linkedin.com/in/joshidheeraj/)
-*   [HuggingFace](https://huggingface.co/Djosh1992)
+*   [Hugging Face](https://huggingface.co/Djosh1992)

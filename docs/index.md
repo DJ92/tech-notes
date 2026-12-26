@@ -1,3 +1,7 @@
+---
+description: "How ML and LLM systems work, with trade-offs, examples, and code. Notes by Dheeraj Joshi."
+---
+
 # Engineering Notes
 
 How ML and LLM systems work, with the trade-offs, examples, and code. By [Dheeraj Joshi](about.md).

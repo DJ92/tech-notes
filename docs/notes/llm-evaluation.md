@@ -1,3 +1,7 @@
+---
+description: "How to evaluate LLM outputs with automated metrics and LLM judges, and how to validate a judge."
+---
+
 # Evaluating LLM Outputs: Beyond BLEU Scores
 
 A practical guide to evaluating Large Language Model outputs using automated metrics, LLM-as-judge, and hybrid approaches.

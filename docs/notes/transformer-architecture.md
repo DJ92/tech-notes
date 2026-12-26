@@ -1,3 +1,7 @@
+---
+description: "How transformers work: self-attention, positional encodings, and modern variants such as RoPE."
+---
+
 # Transformer Architecture: From Attention to GPT
 
 > "Attention is all you need" - but understanding *why* requires going deeper.

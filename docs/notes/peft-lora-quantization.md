@@ -1,3 +1,7 @@
+---
+description: "How LoRA, 8-bit and 4-bit quantization, and QLoRA reduce the cost of fine-tuning."
+---
+
 # Parameter-Efficient Fine-Tuning: LoRA & Quantization
 
 > Fine-tuning 70B models on consumer GPUs? Yes, with PEFT techniques.

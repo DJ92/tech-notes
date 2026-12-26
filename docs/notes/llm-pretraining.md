@@ -1,3 +1,7 @@
+---
+description: "How LLMs are pre-trained: causal and masked objectives, warmup schedules, and scaling laws."
+---
+
 # LLM Pre-training: CLM vs MLM
 
 > Understanding the objectives that teach language models to understand language.

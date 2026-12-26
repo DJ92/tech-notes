@@ -1,3 +1,7 @@
+---
+description: "RLHF and DPO compared: reward modeling, PPO, direct preference optimization, and their trade-offs."
+---
+
 # Alignment Methods: RLHF vs DPO
 
 > How do we teach LLMs to be helpful, harmless, and honest? Two approaches dominate: RLHF and DPO.

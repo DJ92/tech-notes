@@ -1,3 +1,7 @@
+---
+description: "A macOS terminal setup with Oh My Zsh, Powerlevel10k, and version managers."
+---
+
 # MacOS Dev Environment Setup
 
 My local Zsh configuration using **Oh My Zsh**, **Powerlevel10k**, and various version managers.

@@ -1,3 +1,7 @@
+---
+description: "When to use long context, retrieval, or a hybrid, and why models get lost in the middle."
+---
+
 # Long Context LLMs: Memory vs Retrieval
 
 > How do we handle conversations and documents that exceed context windows? Two approaches dominate.
