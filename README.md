@@ -21,7 +21,7 @@ This project is built with [MkDocs](https://www.mkdocs.org/) and [Material for M
 
 2.  **Install dependencies**
     ```bash
-    pip install mkdocs-material
+    pip install -r requirements.txt
     ```
 
 3.  **Run locally**
