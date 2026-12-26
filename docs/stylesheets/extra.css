@@ -1,0 +1,12 @@
+/* Colors shared with dj92.github.io. The theme sets its own link color for a black
+   header, so these selectors name the header color too. */
+[data-md-color-scheme="default"][data-md-color-primary="black"] {
+  --md-typeset-a-color: #0a5a66;
+  --md-accent-fg-color: #0a5a66;
+}
+[data-md-color-scheme="slate"][data-md-color-primary="black"] {
+  --md-default-bg-color: #10191c;
+  --md-code-bg-color: #1a272b;
+  --md-typeset-a-color: #7fd0dc;
+  --md-accent-fg-color: #7fd0dc;
+}
