@@ -1,4 +1,4 @@
-site_name: DJ | ML Systems & GenAI
+site_name: Dheeraj Joshi
 site_description: Notes on ML systems, applied ML, and GenAI
 site_author: Dheeraj Joshi
 site_url: https://dj92.github.io/tech-notes/
@@ -48,6 +48,9 @@ nav:
   - Agents:
     - AI SDLC: notes/ai-sdlc.md
   - ML Systems:
+    - Two-Tower Retrieval: notes/two-tower-retrieval.md
+    - ONNX vs PyTorch Latency: notes/onnx-vs-pytorch-latency.md
+    - System Designs: notes/system-designs.md
     - MLflow on Cloud Run: notes/mlflow-cloud-run.md
     - ONNX Java Serving: notes/onnx-java-serving.md
   - Engineering:

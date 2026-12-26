@@ -8,9 +8,9 @@ How ML and LLM systems work, with the trade-offs, examples, and code. By [Dheera
 
 ## Start here
 
+- **[Two-Tower Retrieval](notes/two-tower-retrieval.md)**: a study on real shopping clicks. The loss mattered more than the network.
 - **[LLM Evaluation](notes/llm-evaluation.md)**: automated metrics, LLM judges, and how to check a judge before you trust it.
 - **[Long-Context LLMs](notes/long-context-llms.md)**: when to use memory, retrieval, or both.
-- **[LoRA and Quantization](notes/peft-lora-quantization.md)**: fine-tuning with fewer trainable weights and less memory.
 
 ## LLMs
 
@@ -27,6 +27,9 @@ How ML and LLM systems work, with the trade-offs, examples, and code. By [Dheera
 
 ## ML Systems
 
+- [Two-Tower Retrieval](notes/two-tower-retrieval.md): temperature, logQ correction, and when item co-occurrence is enough.
+- [ONNX vs PyTorch Latency](notes/onnx-vs-pytorch-latency.md): why the gain depends on the batch size.
+- [System Designs](notes/system-designs.md): news feed ranking and a commerce recommendation stack.
 - [MLflow on Cloud Run](notes/mlflow-cloud-run.md): serverless experiment tracking and a model registry.
 - [ONNX Java Serving](notes/onnx-java-serving.md): CPU and GPU inference in Java.
 
